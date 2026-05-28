@@ -1,0 +1,38 @@
+<table class="table table-bordered" *ngIf="getstudent.length >0; else nostudent">
+    <thead>
+        <tr>
+            <th>sr.no</th>
+            <th>fullname</th>
+            <th>email</th>
+          
+            <th>Iscomplete</th>
+            <th>edit</th>
+            <th>delete</th>
+      
+        </tr>
+
+    </thead>
+    <tbody>
+        <tr *ngFor="let std of getstudent;index as i; TrackBy : trackbystuden">
+            <td>{{i+1}}</td>
+            <td>{{std.fname}} {{std.lname}}</td>
+            <td>{{std.email}}</td>
+            <td>{{std.Iscomplete ? 'yes' :'No'}}</td>
+            <td>
+                <button mat-mini-fab color="accent" (click)="oneditbtn(std)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </td>
+            <td>
+                   <button mat-mini-fab color="accent" (click)="onremoved(std.stdId)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+       
+        </tr>
+    </tbody>
+</table>
+
+<ng-template #nostudent>
+  <p class="alert alert-danger">Plz Enter valid Data base!!!</p>
+</ng-template>
